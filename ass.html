@@ -1,0 +1,82 @@
+<h1>faça seu pedido de peças</h1>
+<script src="main.js"></script> 
+<style>
+   .social-media-button {
+    display: flex;
+    gap: 18px;
+}
+
+.social-media-button a {
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;  /* Ajustado para ser mais simétrico */
+    height: 42px; /* Ajustado para ser mais simétrico */
+    background-color: #ffffff;
+    font-size: 1.25rem;
+    border-radius: 10px;
+    color: #1d1d1d;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.08); /* Sombra mais sutil */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.social-media-button a:hover {
+    transform: translateY(-3px); /* Pequeno pulo para cima no hover */
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.15);
+    color: #e9a209; /* Cor de destaque (substitua pela sua variável se necessário) */
+}
+
+footer {
+    background-color: #ffe8b4;
+    width: 100%;
+    margin-top: 50px; 
+}
+
+/* Se você estiver usando uma imagem de "onda" ou transição no topo do footer */
+footer img {
+    width: 100%;
+    display: block;
+    margin-bottom: -1px; 
+}
+
+#footer_items {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 8%; 
+    align-items: center;
+}
+
+#copyright {
+    color: #1d1d1d;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Estilo específico para os ícones dentro do footer */
+#footer_items .social-media-button a {
+    background-color: #fff9ea;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsividade */
+@media screen and (max-width: 600px) {
+    #footer_items {
+        flex-direction: column;
+        gap: 25px;
+        text-align: center;
+        padding: 40px 5%;
+    }
+}
+</style>
+
+<footer>
+        <img src="wave.svg" alt="">
+        <div id="footer_items">
+            <span id="copyright">&copy; 2025 Abraão Feliphe</span>
+            <div class="social-media-button">
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>

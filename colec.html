@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A.A Relógios | Coleções</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="RL.css">
+<link rel="stylesheet" href="colec.css">
+
+<style>
+    :root {
+    --dourado: #c5a059;
+    --preto: #000000;
+    --branco: #ffffff;
+    --fundo: #fdfaf5;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: var(--fundo);
+}
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+/* NAVBAR */
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 6%;
+    background-color: var(--preto);
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    height: 80px;
+}
+
+#nav_logo img {
+    height: 70px;
+    width: auto;
+}
+
+#nav_list {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+}
+
+.nav-item a {
+    text-decoration: none;
+    color: var(--branco);
+    font-weight: 600;
+    padding-bottom: 5px;
+    transition: 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-item a:hover {
+    color: var(--dourado);
+    border-bottom: 3px solid var(--dourado);
+}
+
+#cart-btn {
+    position: relative;
+    color: var(--branco);
+    font-size: 22px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background-color: var(--dourado);
+    color: var(--preto);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* MENU MOBILE */
+#mobile_btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--branco);
+    transition: 0.3s;
+}
+
+#mobile_btn:hover {
+    color: var(--dourado);
+}
+
+#mobile_menu {
+    display: none;
+}
+
+#mobile_menu.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--preto);
+    padding: 20px 0;
+    border-bottom: 2px solid var(--dourado);
+}
+
+#mobile_menu .nav-item a {
+    color: var(--branco);
+    margin: 10px 0;
+    display: block;
+}
+
+/* SEÇÃO COLEÇÕES */
+#menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 120px 8% 50px; /* Ajuste para não colar no header */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    color: var(--preto);
+}
+
+.dishes {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.dish {
+    background-color: var(--branco);
+    width: 22%;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.dish:hover {
+    transform: translateY(-5px);
+}
+
+.heart-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    border-bottom-left-radius: 30px;
+    background-color: var(--dourado);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff9ea;
+    font-size: 1.2rem;
+}
+
+.dish-slider {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.dish-slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.dish-slider img.active {
+    display: block;
+}
+
+.dish-slider .prev,
+.dish-slider .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.dish-slider .prev { left: 10px; }
+.dish-slider .next { right: 10px; }
+
+.dish-title {
+    font-size: 1.25rem;
+    text-transform: capitalize;
+}
+
+.dish-description {
+    text-align: center;
+    color: #434343;
+    font-size: 0.9rem;
+}
+
+.dish-price {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.dish-price h4 {
+    font-size: 1.2rem;
+    color: #1d1d1d;
+}
+
+.btn-default {
+    background-color: var(--preto);
+    color: var(--branco);
+    border: 2px solid var(--preto);
+    border-radius: 8px;
+    padding: 12px 25px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-default:hover {
+    background-color: var(--dourado);
+    border-color: var(--dourado);
+    transform: translateY(-3px);
+}
+
+.social-media-button {
+    display: flex;
+    gap: 18px;
+}
+
+.social-media-button a {
+    display: flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 40px;
+    background-color: #ffffff;
+    font-size: 1.25rem;
+    border-radius: 10px;
+    color: #1d1d1d;
+    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
+    transition: all .3s ease;
+}
+
+.social-media-button a:hover {
+    box-shadow: 0px 0px 12px 8px rgba(0, 0, 0, 0.1);
+    color: var(--color-accent);
+}
+
+
+/* RESPONSIVIDADE */
+@media screen and (max-width: 1170px) {
+    #nav_list { display: none; }
+    #mobile_btn { display: block; }
+    .dish { width: calc(50% - 24px); }
+}
+
+@media screen and (max-width: 600px) {
+    .dish { width: 100%; }
+    #menu { padding-top: 100px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav id="navbar">
+        <a href="RL.html" id="nav_logo">
+            <img src="WhatsApp Image 2025-12-25 at 22.03.18.jpeg" alt="Logo A.A Relógios" class="logo-img">
+        </a>
+        <ul id="nav_list">
+            <li class="nav-item"><a href="RL.html#home">Início</a></li>
+            <li class="nav-item"><a href="RL.html#menu">Relógios</a></li>
+            <li class="nav-item"><a href="ass.html">Assistência</a></li>
+        </ul>
+
+         <a href="cart.html">
+    <div id="cart-btn"> <i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span></div>
+</a>
+
+        <button id="mobile_btn" type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+    <div id="mobile_menu">
+        <ul id="mobile_nav_list">
+            <li class="nav-item"><a href="RL.html#home">Início</a></li>
+            <li class="nav-item"><a href="RL.html#menu">Relógios</a></li>
+            <li class="nav-item"><a href="ass.html">Assistência</a></li>
+        </ul>
+    </div>
+</header>
+
+<main id="menu">
+    <h2 class="section-title">coleçoes</h2>
+    <div class="dishes">
+        <!-- Exemplo de 1 dish, repita para os outros produtos -->
+        <div class="dish">
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="dish-slider">
+                <img src="t1.jfif" alt="Relógio Loren Yuli - Vista 1" class="active">
+                <img src="t2.jfif" alt="Relógio Loren Yuli - Vista 2">
+                <img src="t3.jfif" alt="Relógio Loren Yuli - Vista 3">
+                <button class="prev" type="button">❮</button>
+                <button class="next" type="button">❯</button>
+            </div>
+            <h3 class="dish-title">Loren Yuli</h3>
+            <span class="dish-description">Movimento Quartz com acabamento premium.</span>
+            <div class="dish-price">
+                <h4>R$ 200,00</h4>
+                <button class="btn-default add-cart" data-name="Loren Yuli" data-price="200" data-img="t1.jfif" type="button">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dishes">
+        <div class="dish">
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="dish-slider">
+                <img src="t1.jfif" alt="Relógio Loren Yuli - Vista 1" class="active">
+                <img src="t2.jfif" alt="Relógio Loren Yuli - Vista 2">
+                <img src="t3.jfif" alt="Relógio Loren Yuli - Vista 3">
+                <button class="prev" type="button">❮</button>
+                <button class="next" type="button">❯</button>
+            </div>
+            <h3 class="dish-title">Loren Yuli</h3>
+            <span class="dish-description">Movimento Quartz com acabamento premium.</span>
+            <div class="dish-price">
+                <h4>R$ 200,00</h4>
+                <button class="btn-default add-cart" data-name="Loren Yuli" data-price="200" data-img="t1.jfif" type="button">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dishes">
+        <!-- Exemplo de 1 dish, repita para os outros produtos -->
+        <div class="dish">
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="dish-slider">
+                <img src="t1.jfif" alt="Relógio Loren Yuli - Vista 1" class="active">
+                <img src="t2.jfif" alt="Relógio Loren Yuli - Vista 2">
+                <img src="t3.jfif" alt="Relógio Loren Yuli - Vista 3">
+                <button class="prev" type="button">❮</button>
+                <button class="next" type="button">❯</button>
+            </div>
+            <h3 class="dish-title">Loren Yuli</h3>
+            <span class="dish-description">Movimento Quartz com acabamento premium.</span>
+            <div class="dish-price">
+                <h4>R$ 200,00</h4>
+                <button class="btn-default add-cart" data-name="Loren Yuli" data-price="200" data-img="t1.jfif" type="button">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dishes">
+        <!-- Exemplo de 1 dish, repita para os outros produtos -->
+        <div class="dish">
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="dish-slider">
+                <img src="t1.jfif" alt="Relógio Loren Yuli - Vista 1" class="active">
+                <img src="t2.jfif" alt="Relógio Loren Yuli - Vista 2">
+                <img src="t3.jfif" alt="Relógio Loren Yuli - Vista 3">
+                <button class="prev" type="button">❮</button>
+                <button class="next" type="button">❯</button>
+            </div>
+            <h3 class="dish-title">Loren Yuli</h3>
+            <span class="dish-description">Movimento Quartz com acabamento premium.</span>
+            <div class="dish-price">
+                <h4>R$ 200,00</h4>
+                <button class="btn-default add-cart" data-name="Loren Yuli" data-price="200" data-img="t1.jfif" type="button">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="dishes">
+        <!-- Exemplo de 1 dish, repita para os outros produtos -->
+        <div class="dish">
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+            <div class="dish-slider">
+                <img src="t1.jfif" alt="Relógio Loren Yuli - Vista 1" class="active">
+                <img src="t2.jfif" alt="Relógio Loren Yuli - Vista 2">
+                <img src="t3.jfif" alt="Relógio Loren Yuli - Vista 3">
+                <button class="prev" type="button">❮</button>
+                <button class="next" type="button">❯</button>
+            </div>
+            <h3 class="dish-title">Loren Yuli</h3>
+            <span class="dish-description">Movimento Quartz com acabamento premium.</span>
+            <div class="dish-price">
+                <h4>R$ 200,00</h4>
+                <button class="btn-default add-cart" data-name="Loren Yuli" data-price="200" data-img="t1.jfif" type="button">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+        <img src="wave.svg" alt="">
+        <div id="footer_items">
+            <span id="copyright">&copy; 2025 Abraão Feliphe</span>
+            <div class="social-media-button">
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Slider funcional para todos os .dish-slider
+    document.querySelectorAll(".dish-slider").forEach(slider => {
+        let index = 0;
+        const images = slider.querySelectorAll("img");
+        const prev = slider.querySelector(".prev");
+        const next = slider.querySelector(".next");
+
+        function showImage(i){
+            images.forEach(img => img.classList.remove("active"));
+            images[i].classList.add("active");
+        }
+
+        if(prev) prev.addEventListener("click", () => { index = (index-1+images.length)%images.length; showImage(index); });
+        if(next) next.addEventListener("click", () => { index = (index+1)%images.length; showImage(index); });
+
+        showImage(index);
+    });
+});
+</script>
+
+</body>
+</html>

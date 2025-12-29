@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="RL.css"> <!-- Adicionado para consistência -->
+    <link rel="stylesheet" href="mn.css"> <!-- Adicionado -->
+    <link rel="stylesheet" href="ass.css"> <!-- Adicionado -->
+    <title>Finalizar Compra - A.A Relógios</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfaf5;
+            margin: 0;
+            padding: 0;
+        }
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 { color: #1d1d1d; }
+        
+        #cart-items {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        form {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        button[type="submit"] {
+            background-color: #c5a059;
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        button[type="submit"]:hover {
+            background-color: #1d1d1d;
+        }
+        /* Ajuste do Footer para não colar no conteúdo */
+        footer { margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav id="navbar">
+        <a href="RL.html" id="nav_logo">
+            <img src="WhatsApp Image 2025-12-25 at 22.03.18.jpeg" alt="Logo A.A Relógios" class="logo-img">
+        </a>
+        <ul id="nav_list">
+            <li class="nav-item"><a href="RL.html">Início</a></li>
+            <li class="nav-item"><a href="RL.html">Coleções</a></li>
+            <li class="nav-item"><a href="RL.html">Relógios</a></li>
+            <li class="nav-item"><a href="ass.html">Assistência</a></li>
+        </ul>
+        <button id="mobile_btn" type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+    <div id="mobile_menu">
+        <ul id="mobile_nav_list">
+            <li class="nav-item"><a href="RL.html">Início</a></li>
+            <li class="nav-item"><a href="RL.html">Coleções</a></li>
+            <li class="nav-item"><a href="RL.html">Relógios</a></li>
+            <li class="nav-item"><a href="ass.html">Assistência</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+<br>
+    <h1>Finalizar Compra</h1>
+    <p>Itens no carrinho: <strong id="total-itens">0</strong></p>
+    <div id="cart-items"></div>
+<h2>Total: R$ <span id="cart-total">0</span></h2>
+
+    <form id="contato-form">
+    <input type="text" name="name" placeholder="Nome completo" required>
+    <input type="text" name="Telefone" placeholder="Telefone" required>
+    <input name="address" placeholder="Endereço" required>
+    <button type="submit">Enviar pedido</button>
+</form>
+
+</main>
+
+<footer>
+        <img src="wave.svg" alt="">
+        <div id="footer_items">
+            <span id="copyright">&copy; 2025 Abraão Feliphe</span>
+            <div class="social-media-button">
+                <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="main.js"></script>
+<script src="cart.js"></script> 
+<script type="text/javascript" src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+<script type="text/javascript">
+   // Inicializa o EmailJS com o seu User ID (mantenha seguro em produção)
+   emailjs.init("OT33XccS96TvUyx-v");
+
+   // Captura o envio do formulário
+   document.getElementById('contato-form').addEventListener('submit', function(event) {
+       event.preventDefault(); // Impede a página de recarregar
+
+       // Validações básicas em JS (além do HTML required)
+       const name = document.getElementById('name').value.trim();
+       const telefone = document.getElementById('telefone').value.trim();
+       const message = document.getElementById('message').value.trim();
+
+       if (!name || !email || !message) {
+           alert('Por favor, preencha todos os campos obrigatórios.');
+           return;
+       }
+
+       // Validação simples de email
+       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+       if (!emailRegex.test(email)) {
+           alert('Por favor, insira um email válido.');
+           return;
+       }
+
+       // Estado de carregamento (desabilita botão para evitar envios duplos)
+       const submitBtn = this.querySelector('button[type="submit"]');
+       const originalText = submitBtn.textContent;
+       submitBtn.disabled = true;
+       submitBtn.textContent = 'Enviando...';
+
+       // Envia o email via EmailJS
+       emailjs.sendForm('service_gmy0a0e', 'template_6mjhukg', this)
+           .then(function(response) {
+               console.log('Sucesso:', response); // Para debug
+               alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+               document.getElementById('contato-form').reset(); // Limpa o formulário
+           }, function(error) {
+               console.error('Erro:', error); // Para debug
+               alert('Erro ao enviar a mensagem. Tente novamente mais tarde. Detalhes: ' + error.text);
+           })
+           .finally(function() {
+               // Restaura o botão
+               submitBtn.disabled = false;
+               submitBtn.textContent = originalText;
+           });
+   });
+</script>
+</body>
+</html>
